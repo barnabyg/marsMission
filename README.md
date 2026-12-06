@@ -128,3 +128,7 @@ CI runs on pull requests and on pushes to `main`, and splits the same gates acro
 - `package.json` overrides `minimatch` to 11.0.3, above the `^10` that ESLint and typescript-eslint ask for, because `npm audit` reports GHSA-g3hv-75wg-m249 in every version below 11.0.1. It's only used by development tools, and linting still passes. Remove it once those packages depend on a fixed version.
 - `scripts/audit.mjs` temporarily accepts GHSA-fc5q-39xc-vjpf only when all affected `picomatch` 4.0.7 installations are development-only. The development tools use repository-owned glob patterns. Remove the exception once a patched version is published.
 - `eslint.config.mjs` allows numbers in template strings, which the strict preset forbids, because Science, Public Support and day counts are shown that way and converting each one adds noise and catches nothing. Review it if numbers ever need locale formatting.
+
+## Shared project hygiene
+
+Codex and Claude Code share the [review policy](.hygiene/config.json). Only the registered clone runs automatic reviews. Keep one publishing clone per repository. After five qualifying closures, the next startup or resume can launch an audit. Use the shared project-hygiene runner with `status` to inspect pending work.
